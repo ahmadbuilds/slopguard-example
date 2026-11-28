@@ -1,0 +1,9 @@
+version = 1
+
+[policy]
+mode = "block"
+
+[[allowlist]]
+name = "legacy-sqlite-auth"
+reason = "Temporary compatibility exception for a privately hosted adapter during migration."
+expires = 2027-01-31
