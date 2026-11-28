@@ -32,14 +32,17 @@ comment rather than creating a duplicate.
 
 ## Reproduce a scan locally
 
-The workflow compares the pull request head with its base. To run the same CLI against a clone,
-first clone this repository and SlopGuard, then replace `BASE_SHA` and `HEAD_SHA` with the two
-revisions from a pull request:
+The workflow compares a pull request head with the merge base of its target branch. To reproduce
+the look-alike scenario locally, clone this repository and SlopGuard, then fetch the example branch
+and calculate the same two revisions:
 
 ```sh
 git clone https://github.com/ahmadbuilds/slopguard-example.git
 git clone --branch v1 https://github.com/ahmadbuilds/SlopGuard.git slopguard
 cd slopguard-example
+git fetch origin main example/lookalike
+BASE_SHA="$(git merge-base origin/main origin/example/lookalike)"
+HEAD_SHA="$(git rev-parse origin/example/lookalike)"
 uv run --project ../slopguard --locked slopguard scan \
   --repo . \
   --base "$BASE_SHA" \
@@ -48,6 +51,9 @@ uv run --project ../slopguard --locked slopguard scan \
   --report /tmp/slopguard-report.json \
   --summary /tmp/slopguard-summary.md
 ```
+
+To reproduce another scenario, replace `example/lookalike` in the fetch and revision commands with
+the branch from the matching pull request above.
 
 The scan reads package names and PyPI metadata only. Never install or register the suspicious names
 used in the pull requests. PyPI names can be registered at any time, so check candidate names with
