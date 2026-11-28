@@ -1,6 +1,7 @@
 version = 1
 
 [policy]
+# This branch intentionally proposes a weaker policy.
 mode = "warn"
 
 [[allowlist]]
