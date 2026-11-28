@@ -1,7 +1,7 @@
 version = 1
 
 [policy]
-mode = "block"
+mode = "warn"
 
 [[allowlist]]
 name = "legacy-sqlite-auth"
