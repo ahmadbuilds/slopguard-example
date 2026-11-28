@@ -5,5 +5,5 @@ mode = "warn"
 
 [[allowlist]]
 name = "legacy-sqlite-auth"
-reason = "Temporary compatibility exception for a privately hosted adapter during migration."
+reason = "Example-only exception; replace this with the approved reason for your package."
 expires = 2027-01-31

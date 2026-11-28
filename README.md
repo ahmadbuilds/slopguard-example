@@ -12,6 +12,9 @@ uses the released `ahmadbuilds/SlopGuard@v1` action. The workflow enables the st
 comment, so it also grants `pull-requests: write`. It uses the block policy in `slopguard.toml` from
 the pull request's base branch.
 
+The base policy contains one example-only allow-list entry to make its reason and expiry visible in
+the result. Replace it with an exception reviewed for your own project before copying this policy.
+
 ## Example pull requests
 
 These small changes demonstrate both safe and suspicious dependency additions:
@@ -22,7 +25,7 @@ These small changes demonstrate both safe and suspicious dependency additions:
 | Add the one-edit look-alike `reqeusts` | Block; the check fails, an annotation points to the changed dependency, and a sticky comment is created. | [Look-alike dependency](https://github.com/ahmadbuilds/slopguard-example/pull/2) |
 | Add a plausible package name that is absent from PyPI | Follow the configured policy decision for the available registry evidence. | [Unpublished package](https://github.com/ahmadbuilds/slopguard-example/pull/3) |
 | Add `reqeusts` while changing the policy to warn | Still block under the base-branch policy; the summary reports that configuration changed. | [Policy change](https://github.com/ahmadbuilds/slopguard-example/pull/4) |
-| Add the allow-listed `legacy-sqlite-auth` dependency | Pass; the summary includes the exception reason and expiry. | [Allow-list exception](https://github.com/ahmadbuilds/slopguard-example/pull/5) |
+| Add the allow-listed `legacy-sqlite-auth` dependency | Pass; the summary includes the example reason and expiry. | [Allow-list exception](https://github.com/ahmadbuilds/slopguard-example/pull/5) |
 
 A second push to the look-alike pull request runs the workflow again. SlopGuard updates the existing
 comment rather than creating a duplicate.
