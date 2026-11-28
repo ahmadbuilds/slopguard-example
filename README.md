@@ -23,7 +23,7 @@ These small changes demonstrate both safe and suspicious dependency additions:
 | --- | --- | --- |
 | Add the established `requests` package | Pass; no SlopGuard comment is created. | [Clean dependency](https://github.com/ahmadbuilds/slopguard-example/pull/1) |
 | Add the one-edit look-alike `reqeusts` | Block; the check fails, an annotation points to the changed dependency, and a sticky comment is created. | [Look-alike dependency](https://github.com/ahmadbuilds/slopguard-example/pull/2) |
-| Add a plausible package name that is absent from PyPI | Follow the configured policy decision for the available registry evidence. | [Unpublished package](https://github.com/ahmadbuilds/slopguard-example/pull/3) |
+| Add a plausible package name that is absent from PyPI | Warn at score 60; no close look-alike is found, so the block threshold is not reached. | [Unpublished package](https://github.com/ahmadbuilds/slopguard-example/pull/3) |
 | Add `reqeusts` while changing the policy to warn | Still block under the base-branch policy; the summary reports that configuration changed. | [Policy change](https://github.com/ahmadbuilds/slopguard-example/pull/4) |
 | Add the allow-listed `legacy-sqlite-auth` dependency | Pass; the summary includes the example reason and expiry. | [Allow-list exception](https://github.com/ahmadbuilds/slopguard-example/pull/5) |
 
