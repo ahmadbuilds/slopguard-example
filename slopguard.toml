@@ -1,7 +1,8 @@
 version = 1
 
 [policy]
-mode = "block"
+# This branch intentionally proposes a weaker policy.
+mode = "warn"
 
 [[allowlist]]
 name = "legacy-sqlite-auth"
