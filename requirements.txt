@@ -1,1 +1,3 @@
 # Pull-request scenarios add candidate dependencies here. Do not install scenario names.
+# The base policy allow-lists this example dependency.
+legacy-sqlite-auth
