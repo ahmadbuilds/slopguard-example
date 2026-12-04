@@ -7,7 +7,8 @@ name = "slopguard-example-app"
 version = "0.1.0"
 description = "A small Python project for demonstrating dependency review in pull requests."
 requires-python = ">=3.11"
-dependencies = []
+# Established HTTP client used by the sample application.
+dependencies = ["requests>=2.31"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
